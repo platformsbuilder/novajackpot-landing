@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NovaJackpot — Premium Online Casino & Sportsbook Experience</title>
+  <meta name="description" content="Experience premium live casino games, sports betting, fast withdrawals, and immersive rewards with NovaJackpot. Play instantly across all devices.">
+  <meta property="og:title" content="NovaJackpot — Premium Online Casino & Sportsbook Experience">
+  <meta property="og:description" content="Experience premium live casino games, sports betting, fast withdrawals, and immersive rewards with NovaJackpot. Play instantly across all devices.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://images.pexels.com/photos/29790832/pexels-photo-29790832.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <style>
+    :root {
+      --primary: #8B5CF6;
+      --secondary: #6D28D9;
+      --accent: #00E5FF;
+      --bg-primary: #090014;
+      --bg-secondary: #120022;
+      --text: #FFFFFF;
+      --text-muted: #B8B8D0;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg-primary);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+    #particle-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .hero-gradient {
+      background: radial-gradient(ellipse at 30% 20%, #6D28D9 0%, transparent 50%),
+                  radial-gradient(ellipse at 70% 80%, #8B5CF6 0%, transparent 40%),
+                  radial-gradient(ellipse at 50% 50%, #120022 0%, #090014 100%);
+    }
+    .glow-orb-1 {
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(139,92,246,0.3) 0%, transparent 70%);
+      animation: float-orb 4s ease-in-out infinite;
+      filter: blur(40px);
+    }
+    .glow-orb-2 {
+      position: absolute;
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0,229,255,0.2) 0%, transparent 70%);
+      animation: float-orb 4s ease-in-out infinite reverse;
+      filter: blur(30px);
+    }
+    @keyframes float-orb {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-20px); }
+    }
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 0 20px rgba(139,92,246,0.3); }
+      50% { box-shadow: 0 0 40px rgba(139,92,246,0.6); }
+    }
+    .cta-pulse {
+      animation: pulse-glow 2s ease-in-out infinite;
+    }
+    @keyframes gradient-shift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .animated-gradient {
+      background-size: 200% 200%;
+      animation: gradient-shift 6s ease infinite;
+    }
+    @keyframes counter-line {
+      from { width: 0; }
+      to { width: 100%; }
+    }
+    .timeline-line-animate {
+      animation: counter-line 0.8s ease-in-out forwards;
+    }
+    details summary::-webkit-details-marker { display: none; }
+    details summary { list-style: none; }
+    details[open] summary .chevron-icon { transform: rotate(180deg); }
+    details .faq-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, opacity 0.4s ease;
+      opacity: 0;
+    }
+    details[open] .faq-content {
+      max-height: 500px;
+      opacity: 1;
+    }
+    .nav-scrolled {
+      backdrop-filter: blur(20px);
+      background: rgba(9,0,20,0.8);
+      box-shadow: 0 4px 30px rgba(0,0,0,0.3);
+    }
+    @keyframes jackpot-count {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="antialiased">
+  <canvas id="particle-canvas"></canvas>
+
+  <!-- NAVBAR -->
+  <nav id="navbar" class="fixed top-0 w-full z-50 px-6 py-4 transition-all duration-300">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      <a href="#" class="text-2xl font-bold tracking-tight" style="font-family: 'Space Grotesk', sans-serif;">
+        <span class="text-white">Nova</span><span style="color: var(--accent);">Jackpot</span>
+      </a>
+      <div class="hidden md:flex items-center gap-8">
+        <a href="#games" class="text-sm font-medium text-white/70 hover:text-white transition-colors duration-200">Games</a>
+        <a href="#bonuses" class="text-sm font-medium text-white/70 hover:text-white transition-colors duration-200">Bonuses</a>
+        <a href="#vip" class="text-sm font-medium text-white/70 hover:text-white transition-colors duration-200">VIP</a>
+        <a href="#faq" class="text-sm font-medium text-white/70 hover:text-white transition-colors duration-200">FAQ</a>
+        <a href="https://rvnlink.com/w082ijV8" class="rounded-full px-6 py-2.5 text-sm font-semibold text-white border border-white/20 hover:bg-white/5 hover:border-[#00E5FF]/60 transition-all duration-300 hover:scale-105">Claim Bonus</a>
+      </div>
+      <button id="mobile-menu-btn" class="md:hidden text-white p-2" aria-label="Open menu">
+        <span class="material-symbols-outlined text-3xl">menu</span>
+      </button>
+    </div>
+    <div id="mobile-menu" class="hidden md:hidden mt-4 pb-4 border-t border-white/10">
+      <div class="flex flex-col gap-4 pt-4 px-2">
+        <a href="#games" class="text-sm font-medium text-white/70 hover:text-white transition-colors">Games</a>
+        <a href="#bonuses" class="text-sm font-medium text-white/70 hover:text-white transition-colors">Bonuses</a>
+        <a href="#vip" class="text-sm font-medium text-white/70 hover:text-white transition-colors">VIP</a>
+        <a href="#faq" class="text-sm font-medium text-white/70 hover:text-white transition-colors">FAQ</a>
+        <a href="https://rvnlink.com/w082ijV8" class="rounded-full px-6 py-3 text-sm font-semibold text-white border border-white/20 text-center hover:bg-white/5 transition-all duration-300">Claim Bonus</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <header id="hero" class="relative min-h-screen flex items-center justify-center hero-gradient overflow-hidden" data-aos="fade-in">
+    <div class="glow-orb-1" style="top: 10%; left: 10%;"></div>
+    <div class="glow-orb-2" style="top: 60%; right: 10%;"></div>
+    <div class="glow-orb-1" style="bottom: 10%; left: 60%; width: 200px; height: 200px;"></div>
+    <img src="https://images.pexels.com/photos/29790832/pexels-photo-29790832.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940" alt="Colorful slot machines lined up in a casino with neon lights and jackpot displays." loading="lazy" class="absolute inset-0 w-full h-full object-cover opacity-15 mix-blend-luminosity">
+    <div class="relative z-10 max-w-4xl mx-auto px-6 text-center">
+      <h1 class="text-5xl md:text-7xl font-bold leading-tight tracking-tight mb-6" data-aos="fade-up" data-aos-delay="100" style="letter-spacing: 0.02em;">
+        Enter The Next Generation Of Online Gaming
+      </h1>
+      <p class="text-lg md:text-xl leading-relaxed mb-10 max-w-2xl mx-auto" data-aos="fade-up" data-aos-delay="200" style="color: var(--text-muted);">
+        Experience premium live casino games, thrilling rewards, fast withdrawals, and nonstop action — all in one futuristic platform.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center" data-aos="fade-up" data-aos-delay="300">
+        <a href="https://rvnlink.com/w082ijV8" class="rounded-full px-8 py-4 text-lg font-semibold text-white transition-all duration-300 hover:scale-105 hover:shadow-xl cta-pulse animated-gradient" style="background: linear-gradient(135deg, #8B5CF6, #6D28D9, #00E5FF); background-size: 200% 200%;">
+          Claim Your Welcome Bonus
+        </a>
+        <a href="https://rvnlink.com/w082ijV8" class="rounded-full px-8 py-4 text-lg font-semibold text-white border border-white/20 hover:bg-white/5 hover:border-[#00E5FF]/60 transition-all duration-300 hover:scale-105">
+          Start Playing Now
+        </a>
+      </div>
+      <div class="flex flex-wrap justify-center gap-6 mt-12" data-aos="fade-up" data-aos-delay="400">
+        <div class="flex items-center gap-2 text-sm" style="color: var(--text-muted);">
+          <span class="material-symbols-outlined text-[#00E5FF] text-lg">casino</span> Live Casino
+        </div>
+        <div class="flex items-center gap-2 text-sm" style="color: var(--text-muted);">
+          <span class="material-symbols-outlined text-[#00E5FF] text-lg">sports_soccer</span> Sports Betting
+        </div>
+        <div class="flex items-center gap-2 text-sm" style="color: var(--text-muted);">
+          <span class="material-symbols-outlined text-[#00E5FF] text-lg">diamond</span> VIP Rewards
+        </div>
+        <div class="flex items-center gap-2 text-sm" style="color: var(--text-muted);">
+          <span class="material-symbols-outlined text-[#00E5FF] text-lg">bolt</span> Fast Withdrawals
+        </div>
+        <div class="flex items-center gap-2 text-sm" style="color: var(--text-muted);">
+          <span class="material-symbols-outlined text-[#00E5FF] text-lg">smartphone</span> Mobile Optimized
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- SOCIAL PROOF SECTION -->
+  <section class="relative py-20 md:py-32" style="background: var(--bg-primary);">
+    <div class="max-w-7xl mx-auto px-6">
+      <h2 class="text-3xl md:text-4xl font-bold text-center mb-4" data-aos="fade-up">Trusted By Players Worldwide</h2>
+      <p class="text-center mb-16 text-lg" style="color: var(--text-muted);" data-aos="fade-up" data-aos-delay="100">A platform built on security, speed, and premium experiences.</p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="backdrop-blur-md bg-white/5 border border-white/10 rounded-2xl p-6 text-center hover:scale-105 hover:border-[#8B5CF6]/40 hover:shadow-[0_0_30px_rgba(139,92,246,0.12)] transition-all duration-300" data-aos="fade-up" data-aos-delay="100">
+          <span class="material-symbols-outlined text-4xl mb-4 block" style="color: var(--accent);">encrypted</span>
+          <h3 class="font-semibold text-lg mb-2">Secure Encrypted Gameplay</h3>
+          <p class="text-sm" style="color: var(--text-muted);">Industry-standard encryption protects every session.</p>
+        </div>
+        <div class="backdrop-blur-md bg-white/5 border border-white/10 rounded-2xl p-6 text-center hover:scale-105 hover:border-[#8B5CF6]/40 hover:shadow-[0_0_30px_rgba(139,92,246,0.12)] transition-all duration-300" data-aos="fade-up" data-aos-delay="200">
+          <span class="material-symbols-outlined text-4xl mb-4 block" style="color: var(--accent);">devices</span>
+          <h3 class="font-semibold text-lg mb-2">Multi-Device Compatibility</h3>
+          <p class="text-sm" style="color: var(--text-muted);">Play on desktop, tablet, or mobile with a seamless experience.</p>
+        </div>
+        <div class="backdrop-blur-md bg-white/5 border border-white/10 rounded-2xl p-6 text-center hover:scale-105 hover:border-[#8B5CF6]/40 hover:shadow-[0_0_30px_rgba(139,92,246,0.12)] transition-all duration-300" data-aos="fade-up" data-aos-delay="300">
+          <span class="material-symbols-outlined text-4xl mb-4 block" style="color: var(--accent);">videocam</span>
+          <h3 class="font-semibold text-lg mb-2">Live Dealer Experiences</h3>
+          <p class="text-sm" style="color: var(--text-muted);">Real dealers, real tables, streamed in high definition.</p>
+        </div>
+        <div class="backdrop-blur-md bg-white/5 border border-white/10 rounded-2xl p-6 text-center hover:scale-105 hover:border-[#8B5CF6]/40 hover:shadow-[0_0_30px_rgba(139,92,246,0.12)] transition-all duration-300" data-aos="fade-up" data-aos-delay="400">
+          <span class="material-symbols-outlined text-4xl mb-4 block" style="color: var(--accent);">rocket_launch</span>
+          <h3 class="font-semibold text-lg mb-2">Instant Play Access</h3>
+          <p class="text-sm" style="color: var(--text-muted);">No downloads required. Start playing instantly in your browser.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES / BENEFITS SECTION -->
+  <section id="games" class="relative py-20 md:py-32" style="background: var(--bg-secondary);">
+    <img src="https://images.pexels.com/photos/9665177/pexels-photo-9665177.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940" alt="Creative abstract image of particles on a black background resembling a starry night sky." loading="lazy" class="absolute inset-0 w-full h-full object-cover opacity-10">
+    <div class="relative z-10 max-w-7xl mx-auto px-6">
+      <p class="text-sm font-semibold tracking-widest uppercase text-center mb-3" style="color: var(--accent);" data-aos="fade-up">Why NovaJackpot</p>
+      <h2 class="text-3xl md:text-4xl font-bold text-center mb-16" data-aos="fade-up" data-aos-delay="100">Everything You Need In One Platform</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="backdrop-blur-md bg-white/5 border border-white/10 rounded-2xl p-6 hover:scale-105 hover:border-[#8B5CF6]/40 hover:shadow-[0_0_30px_rgba(139,92,246,0.12)] transition-all duration-300" data-aos="fade-up" data-aos-delay="100">
+          <span class="material-symbols-outlined text-3xl mb-4" style="color: var(--primary);">stadia_controller</span>
+          <h3 class="font-semibold text-lg mb-2">Thousands of Games</h3>
+          <p class="text-sm" style="color: var(--text-muted);">Slots, table games, live dealers, and more.</p>
+        </div>
+        <div class="backdrop-blur-md bg-white/5 border border-white/10 rounded-2xl p-6 hover:scale-105 hover:border-[#8B5CF6]/40 hover:shadow-[0_0_30px_rgba(139,92,246,0.12)] transition-all duration-300" data-aos="fade-up" data-aos-delay="200">
+          <span class="material-symbols-outlined text-3xl mb-4" style="color: var(--primary);">live_tv</span>
+          <h3 class="font-semibold text-lg mb-2">Live Casino</h3>
+          <p class="text-sm" style="color: var(--text-muted);">Real-time gameplay with professional dealers.</p>
+        </div>
+        <div class="backdrop-blur-md bg-white/5 border border-white/10 rounded-2xl p-6 hover:scale-105 hover:border-[#8B5CF6]/40 hover:shadow-[0_0_30px_rgba(139,92,246,0.12)] transition-all duration-300" data-aos="fade-up" data-aos-delay="300">
+          <span class="material-symbols-outlined text-3xl mb-4" style="color: var(--primary);">workspace_premium</span>
+          <h3 class="font-semibold text-lg mb-2">VIP Rewards System</h3>
+          <p class="text-sm" style="color: var(--text-muted);">Exclusive benefits for loyal players.</p>
+        </div>
+        <div class="backdrop-blur-md bg-white/5 border border-white/10 rounded-2xl p-6 hover:scale-105 hover:border-[#8B5CF6]/40 hover:shadow-[0_0_30px_rgba(139,92,246,0.12)] transition-all duration-300" data-aos="fade-up" data-aos-delay="400">
+          <span class="material-symbols-outlined text-3xl mb-4" style="color: var(--primary);">speed</span>
+          <h3 class="font-semibold text-lg mb-2">Fast Payouts</h3>
+          <p class="text-sm" style="color: var(--text-muted);">Quick and reliable withdrawal processing.</p>
+        </div>
+        <div class="backdrop-blur-md bg-white/5 border border-white/10 rounded-2xl p-6 hover:scale-105 hover:border-[#8B5CF6]/40 hover:shadow-[0_0_30px_rgba(139,92,246,0.12)] transition-all duration-300" data-aos="fade-up" data-aos-delay="100">
+          <span class="material-symbols-outlined text-3xl mb-4" style="color: var(--primary);">sports_soccer</span>
+          <h3 class="font-semibold text-lg mb-2">Sports Betting</h3>
+          <p class="text-sm" style="color: var(--text-muted);">Bet on your favorite sports and leagues.</p>
+        </div>
+        <div class="backdrop-blur-md bg-white/5 border border-white/10 rounded-2xl p-6 hover:scale-105 hover:border-[#8B5CF6]/40 hover:shadow-[0_0_30px_rgba(139,92,246,0.12)] transition-all duration-300" data-aos="fade-up" data-aos-delay="200">
+          <span class="material-symbols-outlined text-3xl mb-4" style="color: var(--primary);">phone_iphone</span>
+          <h3 class="font-semibold text-lg mb-2">Mobile-First Platform</h3>
+          <p class="text-sm" style="color: var(--text-muted);">Optimized for every screen size.</p>
+        </div>
+        <div class="backdrop-blur-md bg-white/5 border border-white/10 rounded-2xl p-6 hover:scale-105 hover:border-[#8B5CF6]/40 hover:shadow-[0_0_30px_rgba(139,92,246,0.12)] transition-all duration-300" data-aos="fade-up" data-aos-delay="300">
+          <span class="material-symbols-outlined text-3xl mb-4" style="color: var(--primary);">shield</span>
+          <h3 class="font-semibold text-lg mb-2">Secure Payments</h3>
+          <p class="text-sm" style="color: var(--text-muted);">Protected transactions with trusted methods.</p>
+        </div>
+        <div class="backdrop-blur-md bg-white/5 border border-white/10 rounded-2xl p-6 hover:scale-105 hover:border-[#8B5CF6]/40 hover:shadow-[0_0_30px_rgba(139,92,246,0.12)] transition-all duration-300" data-aos="fade-up" data-aos-delay="400">
+          <span class="material-symbols-outlined text-3xl mb-4" style="color: var(--primary);">redeem</span>
+          <h3 class="font-semibold text-lg mb-2">Weekly Bonuses</h3>
+          <p class="text-sm" style="color: var(--text-muted);">Fresh rewards and promotions every week.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="relative py-20 md:py-32" style="background: var(--bg-primary);">
+    <div class="max-w-5xl mx-auto px-6">
+      <p class="text-sm font-semibold tracking-widest uppercase text-center mb-3" style="color: var(--accent);" data-aos="fade-up">Get Started In 3 Steps</p>
+      <h2 class="text-3xl md:text-4xl font-bold text-center mb-16" data-aos="fade-up" data-aos-delay="100">How It Works</h2>
+      <div class="relative flex flex-col md:flex-row items-start md:items-center justify-between gap-12 md:gap-0">
+        <!-- Connecting line (desktop only) -->
+        <div class="hidden md:block absolute top-8 left-[15%] right-[15%] h-0.5 bg-gradient-to-r from-[#8B5CF6] via-[#6D28D9] to-[#00E5FF] opacity-30"></div>
+        <!-- Step 1 -->
+        <div class="flex-1 text-center relative z-10" data-aos="fade-up" data-aos-delay="100">
+          <div class="w-16 h-16 rounded-full mx-auto mb-4 flex items-center justify-center text-2xl font-bold" style="background: linear-gradient(135deg, #8B5CF6, #6D28D9); color: white;">1</div>
+          <h3 class="font-semibold text-lg mb-2">Create Your Account</h3>
+          <p class="text-sm max-w-[200px] mx-auto" style="color: var(--text-muted);">Quick sign-up in under a minute.</p>
+        </div>
+        <!-- Step 2 -->
+        <div class="flex-1 text-center relative z-10" data-aos="fade-up" data-aos-delay="200">
+          <div class="w-16 h-16 rounded-full mx-auto mb-4 flex items-center justify-center text-2xl font-bold" style="background: linear-gradient(135deg, #6D28D9, #00E5FF); color: white;">2</div>
+          <h3 class="font-semibold text-lg mb-2">Claim Your Welcome Bonus</h3>
+          <p class="text-sm max-w-[200px] mx-auto" style="color: var(--text-muted);">Generous rewards for new players.</p>
+        </div>
+        <!-- Step 3 -->
+        <div class="flex-1 text-center relative z-10" data-aos="fade-up" data-aos-delay="300">
+          <div class="w-16 h-16 rounded-full mx-auto mb-4 flex items-center justify-center text-2xl font-bold" style="background: linear-gradient(135deg, #00E5FF, #8B5CF6); color: white;">3</div>
+          <h3 class="font-semibold text-lg mb-2">Start Playing Instantly</h3>
+          <p class="text-sm max-w-[200px] mx-auto" style="color: var(--text-muted);">Thousands of games at your fingertips.</p>
+        </div>
+      </div>
+      <div class="text-center mt-14" data-aos="fade-up" data-aos-delay="400">
+        <a href="https://rvnlink.com/w082ijV8" class="inline-block rounded-full px-8 py-4 text-lg font-semibold text-white transition-all duration-300 hover:scale-105 hover:shadow-xl animated-gradient" style="background: linear-gradient(135deg, #8B5CF6, #6D28D9, #00E5FF); background-size: 200% 200%;">
+          Join NovaJackpot
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- BONUS / REWARDS SECTION -->
+  <section id="bonuses" class="relative py-20 md:py-32" style="background: var(--bg-secondary);">
+    <div class="max-w-7xl mx-auto px-6">
+      <p class="text-sm font-semibold tracking-widest uppercase text-center mb-3" style="color: var(--accent);" data-aos="fade-up">Rewards Built For Winners</p>
+      <h2 class="text-3xl md:text-4xl font-bold text-center mb-16" data-aos="fade-up" data-aos-delay="100">Bonuses & Rewards</h2>
+      <div class="grid grid-cols-1 lg:grid-cols-5 gap-6">
+        <!-- Featured Welcome Bonus Card -->
+        <div class="lg:col-span-3 backdrop-blur-md bg-white/5 border border-[#8B5CF6]/20 rounded-2xl p-8 relative overflow-hidden hover:translate-y-[-4px] hover:shadow-[0_0_40px_rgba(109,40,217,0.12)] transition-all duration-300" data-aos="fade-up" data-aos-delay="100">
+          <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#8B5CF6] via-[#6D28D9] to-[#00E5FF]"></div>
+          <img src="https://images.pexels.com/photos/30516010/pexels-photo-30516010.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940" alt="Hand interacting with buttons on a colorful casino slot machine interface." loading="lazy" class="w-full h-48 object-cover rounded-xl mb-6 opacity-80">
+          <span class="material-symbols-outlined text-4xl mb-4 block" style="color: var(--accent);">card_giftcard</span>
+          <h3 class="text-2xl font-bold mb-3">Generous Welcome Rewards</h3>
+          <p class="text-base leading-relaxed" style="color: var(--text-muted);">New players receive a premium welcome package. Start your journey with bonus rewards designed to maximize your first experience on NovaJackpot.</p>
+        </div>
+        <!-- Smaller Reward Cards -->
+        <div class="lg:col-span-2 flex flex-col gap-6">
+          <div id="vip" class="backdrop-blur-md bg-white/5 border border-[#8B5CF6]/20 rounded-2xl p-6 relative overflow-hidden hover:translate-y-[-4px] hover:shadow-[0_0_40px_rgba(109,40,217,0.12)] transition-all duration-300" data-aos="fade-up" data-aos-delay="200">
+            <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#6D28D9] to-[#8B5CF6]"></div>
+            <span class="material-symbols-outlined text-3xl mb-3 block" style="color: var(--primary);">workspace_premium</span>
+            <h3 class="font-semibold text-lg mb-2">Exclusive VIP Benefits</h3>
+            <p class="text-sm" style="color: var(--text-muted);">Tiered loyalty program with increasing perks.</p>
+          </div>
+          <div class="backdrop-blur-md bg-white/5 border border-[#8B5CF6]/20 rounded-2xl p-6 relative overflow-hidden hover:translate-y-[-4px] hover:shadow-[0_0_40px_rgba(109,40,217,0.12)] transition-all duration-300" data-aos="fade-up" data-aos-delay="300">
+            <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#00E5FF] to-[#8B5CF6]"></div>
+            <span class="material-symbols-outlined text-3xl mb-3 block" style="color: var(--primary);">payments</span>
+            <h3 class="font-semibold text-lg mb-2">Cashback Rewards</h3>
+            <p class="text-sm" style="color: var(--text-muted);">Reward-driven gameplay with cashback opportunities.</p>
+          </div>
+          <div class="backdrop-blur-md bg-white/5 border border-[#8B5CF6]/20 rounded-2xl p-6 relative overflow-hidden hover:translate-y-[-4px] hover:shadow-[0_0_40px_rgba(109,40,217,0.12)] transition-all duration-300" data-aos="fade-up" data-aos-delay="400">
+            <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#8B5CF6] to-[#00E5FF]"></div>
+            <span class="material-symbols-outlined text-3xl mb-3 block" style="color: var(--primary);">event_repeat</span>
+            <h3 class="font-semibold text-lg mb-2">Weekly Bonus Opportunities</h3>
+            <p class="text-sm" style="color: var(--text-muted);">Fresh promotions and rewards every week.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MOBILE EXPERIENCE SECTION -->
+  <section class="relative py-20 md:py-32" style="background: var(--bg-primary);">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div class="order-2 lg:order-1" data-aos="fade-up">
+          <p class="text-sm font-semibold tracking-widest uppercase mb-3" style="color: var(--accent);">Play Anywhere, Instantly</p>
+          <h2 class="text-3xl md:text-4xl font-bold mb-6">Mobile Experience</h2>
+          <div class="space-y-4">
+            <div class="flex items-start gap-3">
+              <span class="material-symbols-outlined mt-0.5" style="color: var(--accent);">check_circle</span>
+              <p style="color: var(--text-muted);">Fully responsive gameplay across all devices</p>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="material-symbols-outlined mt-0.5" style="color: var(--accent);">check_circle</span>
+              <p style="color: var(--text-muted);">Instant browser access — no downloads required</p>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="material-symbols-outlined mt-0.5" style="color: var(--accent);">check_circle</span>
+              <p style="color: var(--text-muted);">Optimized for every screen size and orientation</p>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="material-symbols-outlined mt-0.5" style="color: var(--accent);">check_circle</span>
+              <p style="color: var(--text-muted);">Smooth performance with native-app feel</p>
+            </div>
+          </div>
+        </div>
+        <div class="order-1 lg:order-2 flex justify-center" data-aos="fade-up" data-aos-delay="200">
+          <div class="relative">
+            <div class="absolute inset-0 rounded-3xl" style="box-shadow: 0 0 60px rgba(0,229,255,0.15), 0 0 120px rgba(139,92,246,0.1);"></div>
+            <img src="https://images.pexels.com/photos/28489729/pexels-photo-28489729.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940" alt="Smartphone with neon pink and blue glow, offering ample copy space for design mockups." loading="lazy" class="relative z-10 rounded-3xl max-w-[280px] md:max-w-[320px] w-full">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ SECTION -->
+  <section id="faq" class="relative py-20 md:py-32" style="background: var(--bg-secondary);">
+    <div class="max-w-3xl mx-auto px-6">
+      <p class="text-sm font-semibold tracking-widest uppercase text-center mb-3" style="color: var(--accent);" data-aos="fade-up">Frequently Asked Questions</p>
+      <h2 class="text-3xl md:text-4xl font-bold text-center mb-16" data-aos="fade-up" data-aos-delay="100">Got Questions?</h2>
+      <div class="space-y-4">
+        <details class="backdrop-blur-md bg-white/5 border border-white/10 rounded-2xl overflow-hidden group" data-aos="fade-up" data-aos-delay="100">
+          <summary class="flex items-center justify-between p-6 cursor-pointer hover:bg-white/5 transition-colors">
+            <span class="font-semibold text-lg pr-4">How do I create an account?</span>
+            <span class="material-symbols-outlined chevron-icon transition-transform duration-300">expand_more</span>
+          </summary>
+          <div class="faq-content px-6 pb-6">
+            <p style="color: var(--text-muted);">Creating an account is quick and simple. Click any "Claim Bonus" button, fill in your details, verify your email, and you're ready to play in under a minute.</p>
+          </div>
+        </details>
+        <details class="backdrop-blur-md bg-white/5 border border-white/10 rounded-2xl overflow-hidden group" data-aos="fade-up" data-aos-delay="150">
+          <summary class="flex items-center justify-between p-6 cursor-pointer hover:bg-white/5 transition-colors">
+            <span class="font-semibold text-lg pr-4">Is NovaJackpot mobile friendly?</span>
+            <span class="material-symbols-outlined chevron-icon transition-transform duration-300">expand_more</span>
+          </summary>
+          <div class="faq-content px-6 pb-6">
+            <p style="color: var(--text-muted);">Yes. NovaJackpot is fully responsive and optimized for mobile devices. Play directly in your browser on any smartphone or tablet — no app download needed.</p>
+          </div>
+        </details>
+        <details class="backdrop-blur-md bg-white/5 border border-white/10 rounded-2xl overflow-hidden group" data-aos="fade-up" data-aos-delay="200">
+          <summary class="flex items-center justify-between p-6 cursor-pointer hover:bg-white/5 transition-colors">
+            <span class="font-semibold text-lg pr-4">What games are available?</span>
+            <span class="material-symbols-outlined chevron-icon transition-transform duration-300">expand_more</span>
+          </summary>
+          <div class="faq-content px-6 pb-6">
+            <p style="color: var(--text-muted);">NovaJackpot offers a wide selection including slots, table games, live dealer experiences, sports betting, and specialty games from top providers.</p>
+          </div>
+        </details>
+        <details class="backdrop-blur-md bg-white/5 border border-white/10 rounded-2xl overflow-hidden group" data-aos="fade-up" data-aos-delay="250">
+          <summary class="flex items-center justify-between p-6 cursor-pointer hover:bg-white/5 transition-colors">
+            <span class="font-semibold text-lg pr-4">How do withdrawals work?</span>
+            <span class="material-symbols-outlined chevron-icon transition-transform duration-300">expand_more</span>
+          </summary>
+          <div class="faq-content px-6 pb-6">
+            <p style="color: var(--text-muted);">Withdrawals are processed quickly through multiple payment methods. Navigate to your account dashboard, select your preferred method, and request your payout.</p>
+          </div>
+        </details>
+        <details class="backdrop-blur-md bg-white/5 border border-white/10 rounded-2xl overflow-hidden group" data-aos="fade-up" data-aos-delay="300">
+          <summary class="flex items-center justify-between p-6 cursor-pointer hover:bg-white/5 transition-colors">
+            <span class="font-semibold text-lg pr-4">Is the platform secure?</span>
+            <span class="material-symbols-outlined chevron-icon transition-transform duration-300">expand_more</span>
+          </summary>
+          <div class="faq-content px-6 pb-6">
+            <p style="color: var(--text-muted);">NovaJackpot uses industry-standard encryption and security protocols to protect your data, transactions, and gameplay at all times.</p>
+          </div>
+        </details>
+        <details class="backdrop-blur-md bg-white/5 border border-white/10 rounded-2xl overflow-hidden group" data-aos="fade-up" data-aos-delay="350">
+          <summary class="flex items-center justify-between p-6 cursor-pointer hover:bg-white/5 transition-colors">
+            <span class="font-semibold text-lg pr-4">What bonuses are available?</span>
+            <span class="material-symbols-outlined chevron-icon transition-transform duration-300">expand_more</span>
+          </summary>
+          <div class="faq-content px-6 pb-6">
+            <p style="color: var(--text-muted);">NovaJackpot offers welcome bonuses for new players, VIP rewards, weekly promotions, and cashback opportunities. Check the Bonuses section for current offers.</p>
+          </div>
+        </details>
+        <details class="backdrop-blur-md bg-white/5 border border-white/10 rounded-2xl overflow-hidden group" data-aos="fade-up" data-aos-delay="400">
+          <summary class="flex items-center justify-between p-6 cursor-pointer hover:bg-white/5 transition-colors">
+            <span class="font-semibold text-lg pr-4">Can I play live casino games?</span>
+            <span class="material-symbols-outlined chevron-icon transition-transform duration-300">expand_more</span>
+          </summary>
+          <div class="faq-content px-6 pb-6">
+            <p style="color: var(--text-muted);">Absolutely. NovaJackpot features a full live casino section with professional dealers streaming in HD. Play blackjack, roulette, baccarat, and more in real time.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA SECTION -->
+  <section class="relative py-20 md:py-32 overflow-hidden">
+    <div class="absolute inset-0 hero-gradient"></div>
+    <div class="absolute inset-0" style="background: radial-gradient(ellipse at center, rgba(139,92,246,0.15) 0%, transparent 70%);"></div>
+    <div class="glow-orb-2" style="top: 20%; left: 5%;"></div>
+    <div class="glow-orb-1" style="bottom: 20%; right: 5%; width: 250px; height: 250px;"></div>
+    <div class="relative z-10 max-w-3xl mx-auto px-6 text-center">
+      <h2 class="text-3xl md:text-5xl font-bold mb-6" data-aos="fade-up">Your Next Big Win Starts Here</h2>
+      <p class="text-lg md:text-xl leading-relaxed mb-10" data-aos="fade-up" data-aos-delay="100" style="color: var(--text-muted);">
+        Join NovaJackpot today and experience premium online gaming designed for the modern player.
+      </p>
+      <a href="https://rvnlink.com/w082ijV8" class="inline-block rounded-full px-10 py-5 text-xl font-semibold text-white transition-all duration-300 hover:scale-105 hover:shadow-xl cta-pulse animated-gradient" style="background: linear-gradient(135deg, #8B5CF6, #6D28D9, #00E5FF); background-size: 200% 200%;" data-aos="fade-up" data-aos-delay="200">
+        Claim Bonus Now
+      </a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="relative py-16 border-t border-white/10" style="background: var(--bg-primary);">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+        <div>
+          <a href="#" class="text-2xl font-bold tracking-tight mb-4 block" style="font-family: 'Space Grotesk', sans-serif;">
+            <span class="text-white">Nova</span><span style="color: var(--accent);">Jackpot</span>
+          </a>
+          <p class="text-sm leading-relaxed" style="color: var(--text-muted);">Play responsibly. Gambling can be addictive. Only play with money you can afford to lose. Must be 18+ to participate.</p>
+        </div>
+        <div>
+          <h4 class="font-semibold mb-4">Games</h4>
+          <ul class="space-y-2 text-sm" style="color: var(--text-muted);">
+            <li><a href="https://rvnlink.com/w082ijV8" class="hover:text-white transition-colors">Live Casino</a></li>
+            <li><a href="https://rvnlink.com/w082ijV8" class="hover:text-white transition-colors">Slots</a></li>
+            <li><a href="https://rvnlink.com/w082ijV8" class="hover:text-white transition-colors">Sports Betting</a></li>
+            <li><a href="https://rvnlink.com/w082ijV8" class="hover:text-white transition-colors">Table Games</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-semibold mb-4">Information</h4>
+          <ul class="space-y-2 text-sm" style="color: var(--text-muted);">
+            <li><a href="#" class="hover:text-white transition-colors">Terms & Conditions</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Privacy Policy</a></li>
+            <li><a href="#faq" class="hover:text-white transition-colors">FAQ</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Support</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-semibold mb-4">Connect</h4>
+          <div class="flex gap-4">
+            <a href="#" class="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-white/10 hover:border-[#8B5CF6]/40 transition-all duration-300" aria-label="Twitter">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a href="#" class="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-white/10 hover:border-[#8B5CF6]/40 transition-all duration-300" aria-label="Instagram">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+            </a>
+            <a href="#" class="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-white/10 hover:border-[#8B5CF6]/40 transition-all duration-300" aria-label="Telegram">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.479.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="mt-12 pt-8 border-t border-white/10 text-center text-sm" style="color: var(--text-muted);">
+        <p>&copy; 2026 NovaJackpot. All rights reserved. Play responsibly. 18+</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Sticky Mobile CTA -->
+  <div class="fixed bottom-0 left-0 right-0 z-50 p-4 md:hidden" style="background: linear-gradient(to top, rgba(9,0,20,0.95), rgba(9,0,20,0.8));">
+    <a href="https://rvnlink.com/w082ijV8" class="block w-full rounded-full py-4 text-center text-lg font-semibold text-white cta-pulse animated-gradient" style="background: linear-gradient(135deg, #8B5CF6, #6D28D9, #00E5FF); background-size: 200% 200%;">
+      Claim Bonus Now
+    </a>
+  </div>
+
+  <script>
+    // Particle Canvas
+    (function() {
+      const canvas = document.getElementById('particle-canvas');
+      const ctx = canvas.getContext('2d');
+      let particles = [];
+      const PARTICLE_COUNT = 60;
+
+      function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      function createParticle() {
+        return {
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          vx: (Math.random() - 0.5) * 0.5,
+          vy: (Math.random() - 0.5) * 0.3,
+          size: Math.random() * 2 + 0.5,
+          opacity: Math.random() * 0.4 + 0.3,
+          color: Math.random() > 0.5 ? '139,92,246' : '0,229,255'
+        };
+      }
+
+      for (let i = 0; i < PARTICLE_COUNT; i++) {
+        particles.push(createParticle());
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+          if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(' + p.color + ',' + p.opacity + ')';
+          ctx.fill();
+        });
+        requestAnimationFrame(animate);
+      }
+      animate();
+    })();
+
+    // Navbar scroll effect
+    (function() {
+      const nav = document.getElementById('navbar');
+      window.addEventListener('scroll', function() {
+        if (window.scrollY > 50) {
+          nav.classList.add('nav-scrolled');
+        } else {
+          nav.classList.remove('nav-scrolled');
+        }
+      });
+    })();
+
+    // Mobile menu toggle
+    (function() {
+      const btn = document.getElementById('mobile-menu-btn');
+      const menu = document.getElementById('mobile-menu');
+      btn.addEventListener('click', function() {
+        menu.classList.toggle('hidden');
+        const icon = btn.querySelector('.material-symbols-outlined');
+        icon.textContent = menu.classList.contains('hidden') ? 'menu' : 'close';
+      });
+      menu.querySelectorAll('a').forEach(function(link) {
+        link.addEventListener('click', function() {
+          menu.classList.add('hidden');
+          btn.querySelector('.material-symbols-outlined').textContent = 'menu';
+        });
+      });
+    })();
+
+    // FAQ smooth toggle
+    document.querySelectorAll('details').forEach(function(el) {
+      el.addEventListener('toggle', function() {
+        if (el.open) {
+          document.querySelectorAll('details[open]').forEach(function(other) {
+            if (other !== el) other.removeAttribute('open');
+          });
+        }
+      });
+    });
+
+    // Initialize AOS
+    AOS.init({ duration: 800, once: true });
+  </script>
+</body>
+</html>
